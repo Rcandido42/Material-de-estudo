@@ -23,7 +23,7 @@ def guardar_credenciais():
 
 def adicionar_credencial():
     serviço = input(f'Qual serviço gostaria de adicionar? \n')
-    utilizador = input(f'Qual o ser utilizador? \n')
+    utilizador = input(f'Qual o seu utilizador? \n')
     password = input(f'Qual a password? \n')
 
     credencial = {
@@ -33,7 +33,29 @@ def adicionar_credencial():
         }
     credenciais.append(credencial)
     guardar_credenciais()
-    print(f'credencial guardada com sucesso!')
+    print(f'Credencial guardada com sucesso!')
+
+def pesquisar_credencial():
+    encontrado = False
+    pesquisa = input(f'Qual serviço deseja? \n')
+
+    for credencial in credenciais:
+        if pesquisa == credencial['serviço']:
+            encontrado = True
+            print(f'=======================')
+            print(f"Serviço: {credencial['serviço']}")
+            print(f"Utilizador: {credencial['utilizador']}")
+            print(f"Password: {credencial['password']}")
+            print(f'=======================\n')
+    if encontrado == False:
+        print('Credencial não encontrada')
+
+def remover_credencial():
+    encontrado = False
+
+    pesquisa = input(f'Qual ')
+            
+        
 
 
 #menu
@@ -56,7 +78,7 @@ while programa:
     elif escolha == '2':
         consultar_credenciais()
     elif escolha == '3':
-        print(f'Pesquisar credencial\n')
+        pesquisar_credencial()
     elif escolha == '4':
         print(f'Remover credencial\n')
     elif escolha == '5':
@@ -66,7 +88,4 @@ while programa:
         programa = False
     else:
         print(f'Erro, opção não encontrada!\n')
-
-
-
     
