@@ -1,14 +1,21 @@
+import json
+from pathlib import Path
+
 #variáveis
+caminho = Path(__file__).parent
 programa = True
 
-credenciais = [
-    {'serviço' : 'steam', 'utilizador' : 'ricardo123', 'password' : 'abc123'},
-    {'serviço' : 'discord', 'utilizador' : 'ricardo', 'password' : 'xyz123'}
-]
+with open(caminho / 'credenciais.json', 'r', encoding='utf-8') as ficheiro:
+    credenciais = json.load(ficheiro)
+
 #funções
 def consultar_credenciais():
     for credencial in credenciais:
-     print(f' {credencial} ')
+        print(f'=======================')
+        print(f"Serviço: {credencial['serviço']}")
+        print(f"Utilizador: {credencial['utilizador']}")
+        print(f"Password: {credencial['password']}")
+        print(f'=======================\n')
 
 
 

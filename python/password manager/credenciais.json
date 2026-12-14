@@ -1,0 +1,12 @@
+[
+    {
+        "serviço": "steam",
+        "utilizador": "ricardo123",
+        "password": "abc123"
+    },
+    {
+        "serviço": "discord",
+        "utilizador": "ricardo",
+        "password": "xyz123"
+    }
+]
