@@ -17,8 +17,23 @@ def consultar_credenciais():
         print(f"Password: {credencial['password']}")
         print(f'=======================\n')
 
+def guardar_credenciais():
+    with open(caminho / 'credenciais.json', 'w', encoding='UTF-8') as ficheiro:
+        json.dump(credenciais, ficheiro, indent=4)
 
+def adicionar_credencial():
+    serviço = input(f'Qual serviço gostaria de adicionar? \n')
+    utilizador = input(f'Qual o ser utilizador? \n')
+    password = input(f'Qual a password? \n')
 
+    credencial = {
+        'serviço': serviço,
+        'utilizador': utilizador,
+        'password': password,
+        }
+    credenciais.append(credencial)
+    guardar_credenciais()
+    print(f'credencial guardada com sucesso!')
 
 
 #menu
@@ -37,7 +52,7 @@ while programa:
     escolha = input(f'Escolha uma opção: \n')
 
     if escolha == '1':
-        print(f'Adicionar credencial\n')
+        adicionar_credencial()
     elif escolha == '2':
         consultar_credenciais()
     elif escolha == '3':
