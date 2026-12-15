@@ -70,15 +70,35 @@ def remover_credencial():
         print('Credencial não encontrada\n')
 
 def gerar_password():
-
-    quantidade = int(input('Quantos caracteres deseja que a sua password tenha?\n'))
-    caracteres = string.ascii_letters + string.digits + string.punctuation
-    password = ''
-
-    for i in range(quantidade):
-        password += secrets.choice(caracteres)
+    try:
+        quantidade = int(input('Quantos caracteres deseja que a sua password tenha?\n'))
+        caracteres = string.ascii_letters + string.digits + string.punctuation
+        password = ''
+        if quantidade > 0:
+            for i in range(quantidade):
+                password += secrets.choice(caracteres)
         
-    print(f'{password}')
+            print(f'{password}')
+
+            serviço = input(f'Qual serviço gostaria de adicionar? \n')
+            utilizador = input(f'Qual o seu utilizador? \n')
+
+            credencial = {
+            'serviço': serviço,
+            'utilizador': utilizador,
+            'password': password
+            }
+
+            credenciais.append(credencial)
+            guardar_credenciais()
+            print(f'Credencial guardada com sucesso!')
+        else:
+            print(f'A quantidade tem de ser superior a zero!')
+            return
+
+    except ValueError:
+        print(f'Ocorreu um erro, tente escrever um número')
+        return
 
 #menu
 while programa:
@@ -106,7 +126,6 @@ while programa:
     elif escolha == '5':
         gerar_password()
     elif escolha == '6':
-        print(f'A sair...')
         programa = False
     else:
         print(f'Erro, opção não encontrada!\n')
