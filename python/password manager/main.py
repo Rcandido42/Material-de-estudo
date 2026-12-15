@@ -53,7 +53,8 @@ def pesquisar_credencial():
 def remover_credencial():
     encontrado = False
 
-    pesquisa = input(f'Qual ')
+    pesquisa = input(f'Qual a credencial que pretende remover?')
+    
             
         
 
