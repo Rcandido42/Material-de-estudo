@@ -1,4 +1,6 @@
 import json
+import secrets
+import string
 from pathlib import Path
 
 #variáveis
@@ -67,6 +69,16 @@ def remover_credencial():
     if encontrado == False:
         print('Credencial não encontrada\n')
 
+def gerar_password():
+
+    quantidade = int(input('Quantos caracteres deseja que a sua password tenha?\n'))
+    caracteres = string.ascii_letters + string.digits + string.punctuation
+    password = ''
+
+    for i in range(quantidade):
+        password += secrets.choice(caracteres)
+        
+    print(f'{password}')
 
 #menu
 while programa:
@@ -92,7 +104,7 @@ while programa:
     elif escolha == '4':
         remover_credencial()
     elif escolha == '5':
-        print(f'Gerar password\n')
+        gerar_password()
     elif escolha == '6':
         print(f'A sair...')
         programa = False
