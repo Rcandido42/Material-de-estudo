@@ -48,15 +48,24 @@ def pesquisar_credencial():
             print(f"Password: {credencial['password']}")
             print(f'=======================\n')
     if encontrado == False:
-        print('Credencial não encontrada')
+        print('Credencial não encontrada\n')
 
 def remover_credencial():
     encontrado = False
 
-    pesquisa = input(f'Qual a credencial que pretende remover?')
-    
-            
-        
+    pesquisa = input(f'Qual a credencial que pretende remover?\n')
+
+    for credencial in credenciais:
+
+        if pesquisa == credencial['serviço']:
+            encontrado = True
+            credenciais.remove(credencial)
+            guardar_credenciais()
+            print('Credencial removida com sucesso\n')
+            #print('Credencial encontrada')
+
+    if encontrado == False:
+        print('Credencial não encontrada\n')
 
 
 #menu
@@ -81,7 +90,7 @@ while programa:
     elif escolha == '3':
         pesquisar_credencial()
     elif escolha == '4':
-        print(f'Remover credencial\n')
+        remover_credencial()
     elif escolha == '5':
         print(f'Gerar password\n')
     elif escolha == '6':
