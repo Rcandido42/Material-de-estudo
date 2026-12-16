@@ -30,7 +30,7 @@ def adicionar_credencial():
 
     credencial = {
         'serviço': serviço,
-        'utilizador': utilizador,
+        'utilizador': utilizador, 
         'password': password,
         }
     credenciais.append(credencial)
@@ -52,7 +52,7 @@ def pesquisar_credencial():
     if encontrado == False:
         print('Credencial não encontrada\n')
 
-def remover_credencial():
+def remover_credencial()
     encontrado = False
 
     pesquisa = input(f'Qual a credencial que pretende remover?\n')
