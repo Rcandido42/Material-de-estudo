@@ -2,7 +2,7 @@ import os
 import sqlite3
 import requests
 from pathlib import Path
-from datatime import 
+from datatime import datatime
 import json
 from pydantic import BaseModel
 
